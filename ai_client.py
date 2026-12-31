@@ -23,6 +23,7 @@ def build_prompt(text, tone):
         f"2. 改寫全文寫完後，給 {config.SUGGESTION_COUNT} 條修改建議，"
         "每一條建議獨立一行，並且以「建議：」開頭。\n"
         "3. 不要加上其他說明文字。\n"
+        "4. 不要捏造原文沒有的經歷。\n"
         "\n"
         "原文如下：\n"
         f"{text}"
