@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 自傳修飾小幫手</title>
+<style>
+  body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; margin: 0; background: #f5f5f5; color: #222; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  .note { color: #666; font-size: 14px; margin-bottom: 20px; }
+  label { display: block; font-weight: bold; margin: 16px 0 6px; }
+  textarea, select { width: 100%; box-sizing: border-box; padding: 10px; font-size: 15px; border: 1px solid #bbb; border-radius: 6px; background: #fff; }
+  button { margin-top: 18px; padding: 10px 22px; font-size: 16px; border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+  button:hover { background: #1d4ed8; }
+  .box { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px; min-height: 60px; white-space: pre-wrap; font-size: 15px; }
+  #msg { color: #b91c1c; font-weight: bold; margin-top: 18px; }
+  #msg.ok { color: #15803d; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI 自傳修飾小幫手</h1>
+  <p class="note">這是靜態展示版，改寫是用簡單規則模擬的；真的 AI 改寫要用 Python 版（Gradio）執行。</p>
+
+  <label for="input">原文</label>
+  <textarea id="input" rows="10" placeholder="請在這裡貼上你的自傳或申請動機…"></textarea>
+
+  <label for="tone">語氣</label>
+  <select id="tone">
+    <option value="">請選擇</option>
+    <option>正式</option>
+    <option>親切</option>
+    <option>簡潔</option>
+    <option>熱情</option>
+    <option>謙虛</option>
+    <option>自信</option>
+  </select>
+
+  <button id="go">開始修飾</button>
+
+  <p id="msg"></p>
+
+  <label>改寫結果</label>
+  <div class="box" id="rewritten"></div>
+
+  <label>修改建議</label>
+  <div class="box" id="suggestions"></div>
+</div>
+
+<script>
+function countChars(text) {
+  return text.replace(/\s/g, "").length;
+}
+
+// 簡單模擬改寫：整理標點和重複用詞，讓句子順一點（展示版用，不是真的 AI）
+function fakeRewrite(text) {
+  var t = text.trim()
+    .replace(/我覺得/g, "我認為")
+    .replace(/然後/g, "接著")
+    .replace(/很多/g, "許多")
+    .replace(/，，+/g, "，")
+    .replace(/。+/g, "。");
+  return t;
+}
+
+var SUGGESTIONS = [
+  "第一段可以先點出自己的專長，讓讀者馬上抓住重點。",
+  "把經歷依照時間順序排列，讀起來會更清楚。",
+  "結尾可以呼應申請動機，說明自己未來的目標。"
+];
+
+document.getElementById("go").addEventListener("click", function () {
+  var text = document.getElementById("input").value;
+  var tone = document.getElementById("tone").value;
+  var msg = document.getElementById("msg");
+  var rewrittenBox = document.getElementById("rewritten");
+  var suggestionsBox = document.getElementById("suggestions");
+  msg.className = "";
+  rewrittenBox.textContent = "";
+  suggestionsBox.textContent = "";
+
+  if (text.trim() === "") { msg.textContent = "請先貼上自傳內容。"; return; }
+  var n = countChars(text);
+  if (n < 50) { msg.textContent = "內容太短，請至少寫 50 字。"; return; }
+  if (n > 800) { msg.textContent = "內容太長，請在 800 字以內。"; return; }
+  if (tone === "") { msg.textContent = "請選擇語氣。"; return; }
+
+  var rewritten = fakeRewrite(text);
+  var rn = countChars(rewritten);
+  var message = "改寫完成，共 " + rn + " 字。";
+  if (rn > n * 1.5) { message += "改寫後比原文長很多，請確認內容。"; }
+  message += "送出前請再自己讀一遍。";
+  msg.className = "ok";
+  msg.textContent = message;
+  rewrittenBox.textContent = rewritten;
+  suggestionsBox.textContent = SUGGESTIONS.map(function (s, i) { return (i + 1) + ". " + s; }).join("\n");
+});
+</script>
+</body>
+</html>
