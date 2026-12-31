@@ -23,6 +23,7 @@ def on_polish(text, tone):
 ai = GroqAI()
 
 with gr.Blocks(title="AI 自傳修飾小幫手") as demo:
+    gr.Markdown("使用說明：貼上自傳全文，選擇語氣後按下按鈕，即可得到改寫結果與修改建議。")
     gr.Markdown("# AI 自傳修飾小幫手")
     gr.Markdown(
         f"貼上一段自傳或申請動機（{config.MIN_LENGTH}–{config.MAX_LENGTH} 字），"
