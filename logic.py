@@ -79,7 +79,7 @@ def polish(text, tone, ai):
 
     rewritten_count = count_chars(rewritten)
     if rewritten_count > original_count * 1.5:
-        message = f"改寫完成，共 {rewritten_count} 字。改寫後比原文長很多，請確認內容。"
+        message = f"改寫完成，共 {rewritten_count} 字。改寫後比原文長很多，請確認內容。送出前請再自己讀一遍。"
     else:
-        message = f"改寫完成，共 {rewritten_count} 字。"
+        message = f"改寫完成，共 {rewritten_count} 字。送出前請再自己讀一遍。"
     return message, rewritten, suggestions
